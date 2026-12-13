@@ -9,8 +9,8 @@ import stripNulBytes from "./src/plugins/strip-nul-bytes.mjs";
 const config: Config = {
   title: "json-ui-react",
   tagline: "TSX로 쓴 배드락 서버 폼 화면을 빌드 시점에 JSON UI로 컴파일",
-  url: process.env.SITE_URL ?? "https://mcbe-dev.github.io",
-  baseUrl: process.env.BASE_URL ?? "/json-ui-react/",
+  url: process.env.SITE_URL ?? "https://json-ui-react.mcbe.dev",
+  baseUrl: process.env.BASE_URL ?? "/",
   onBrokenLinks: "throw",
   onBrokenAnchors: "warn",
   markdown: { hooks: { onBrokenMarkdownLinks: "throw" } },

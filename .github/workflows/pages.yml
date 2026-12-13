@@ -6,7 +6,7 @@ name: pages
 
 on:
   push:
-    branches: [main, ccr-868da1ab-mzpoux]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -37,8 +37,9 @@ jobs:
       - name: mcaddon과 문서 사이트 빌드
         run: npm run site:build
         env:
-          BASE_URL: /${{ github.event.repository.name }}/
-          SITE_URL: https://${{ github.repository_owner }}.github.io
+          # 사용자 도메인(json-ui-react.mcbe.dev)의 루트에 올린다. /<저장소 이름>/ 아래가 아니다.
+          BASE_URL: /
+          SITE_URL: https://json-ui-react.mcbe.dev
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

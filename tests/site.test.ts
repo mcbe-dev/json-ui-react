@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 const ROOT = join(__dirname, "..");
 const BUILD = join(ROOT, "site", "build");
-const HREF_RE = /href="(\/json-ui-react\/downloads\/json-ui-react-examples-v\d+\.\d+\.\d+-(?:[0-9a-f]{7}|dev)\.mcaddon)"/;
+const HREF_RE = /href="(\/downloads\/json-ui-react-examples-v\d+\.\d+\.\d+-(?:[0-9a-f]{7}|dev)\.mcaddon)"/;
 
 // HTML에서 태그를 지우고 엔티티를 되돌린다(코드 블록의 `<Screen`은 토큰 태그로 쪼개져 있다).
 const textOf = (html: string): string =>
@@ -40,7 +40,7 @@ describe("site", () => {
     const m = HREF_RE.exec(html);
     expect(m).not.toBeNull();
     const href = m![1]!;
-    expect(existsSync(join(BUILD, href.replace("/json-ui-react/", "")))).toBe(true);
+    expect(existsSync(join(BUILD, href.replace(/^\//, "")))).toBe(true);
     const meta = JSON.parse(readFileSync(join(ROOT, "site", "src", "generated", "addon.json"), "utf8")) as { label: string; file: string };
     expect(href.endsWith(`/${meta.file}`)).toBe(true);
     expect(html).toContain(meta.file);
@@ -106,7 +106,7 @@ describe("site", () => {
       });
       pages.forEach(({ text }, i) => expect(text, `${prefix || "ko"}: ${parts[i]}`).toContain(parts[i]!));
       // 1부가 2부·3부 페이지로 잇는다.
-      const base = prefix ? `/json-ui-react/${prefix}/` : "/json-ui-react/";
+      const base = prefix ? `/${prefix}/` : "/";
       expect(pages[0]!.html).toContain(`href="${base}reference/server-module"`);
       expect(pages[0]!.html).toContain(`href="${base}reference/low-level"`);
       const all = pages.map((p) => p.text).join("\n");
@@ -237,8 +237,8 @@ describe("site", () => {
   });
   it("test_navbar_download_github_locale_in_both_locales", () => {
     for (const [prefix, lang, dl, gh, loc, other] of [
-      ["", "ko", "통합 테스트 애드온 다운로드", "GitHub 저장소", "언어 선택", "/json-ui-react/en/"],
-      ["en", "en", "Download integration test add-on", "GitHub repository", "Language", "/json-ui-react/"],
+      ["", "ko", "통합 테스트 애드온 다운로드", "GitHub 저장소", "언어 선택", "/en/"],
+      ["en", "en", "Download integration test add-on", "GitHub repository", "Language", "/"],
     ] as const) {
       for (const page of ["", "components/router"]) {
         const html = readFileSync(join(BUILD, prefix, page, "index.html"), "utf8");
@@ -265,7 +265,7 @@ describe("site", () => {
     // en 다운로드 링크 파일이 en 빌드에 있다.
     const meta = JSON.parse(readFileSync(join(ROOT, "site", "src", "generated", "addon.json"), "utf8")) as { file: string };
     expect(existsSync(join(BUILD, "en", "downloads", meta.file))).toBe(true);
-    expect(readFileSync(join(BUILD, "en", "index.html"), "utf8")).toContain(`href="/json-ui-react/en/downloads/${meta.file}"`);
+    expect(readFileSync(join(BUILD, "en", "index.html"), "utf8")).toContain(`href="/en/downloads/${meta.file}"`);
   });
   it("test_every_doc_has_frontmatter_sources", () => {
     // 위키 형식: 모든 문서(ko, en)에 title, description, sidebar_position, sources 머리말이 있고, sources는 레지스트리 id다.
@@ -332,7 +332,7 @@ describe("site", () => {
     for (const prefix of ["", "en/"]) {
       for (const [from, to] of [["getting-started", "basics/getting-started"], ["custom-component", "components/custom-component"], ["api", "reference/api"]]) {
         const html = readFileSync(join(BUILD, prefix, from, "index.html"), "utf8");
-        expect(html, `${prefix}${from}`).toContain(`url=/json-ui-react/${prefix}${to}"`);
+        expect(html, `${prefix}${from}`).toContain(`url=/${prefix}${to}"`);
         expect(existsSync(join(BUILD, prefix, to, "index.html"))).toBe(true);
       }
     }
