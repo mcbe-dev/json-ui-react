@@ -295,7 +295,7 @@ describe("site", () => {
         expect(rows, `${loc}/${page}`).toEqual(ids);
       }
     }
-    // 컴포넌트 페이지는 이 저장소와 Bedrock 개발 위키를 출처로 둔다.
+    // 컴포넌트 페이지는 이 저장소와 MCBE 개발 위키를 출처로 둔다.
     const router = readFileSync(join(BUILD, "components", "router", "index.html"), "utf8");
     expect(router).toContain('<a href="https://github.com/mcbe-dev/wiki">');
     expect(router).toContain('<a href="https://github.com/mcbe-dev/json-ui-react">');
@@ -345,8 +345,8 @@ describe("site", () => {
       }
     }
   });
-  it("test_intro_credits_bedrock_research", () => {
-    // 시작 페이지와 소개(ko, en)는 Bedrock 개발 위키를 기반으로 밝히고, 비공개 저장소 이름은 쓰지 않는다.
+  it("test_intro_credits_mcbe_dev_wiki", () => {
+    // 시작 페이지와 소개(ko, en)는 MCBE 개발 위키를 기반으로 밝히고, 비공개 저장소 이름은 쓰지 않는다.
     for (const prefix of ["", "en"]) {
       for (const page of ["", "basics/intro"]) {
         const article = /<article[\s\S]*?<\/article>/.exec(readFileSync(join(BUILD, prefix, page, "index.html"), "utf8"))![0];

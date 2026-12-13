@@ -1,4 +1,4 @@
-// json-ui-react 문서 사이트 설정 (Docusaurus 3, 한국어 기본 + 영어). Bedrock 개발 위키와 같은 골격이고,
+// json-ui-react 문서 사이트 설정 (Docusaurus 3, 한국어 기본 + 영어). MCBE 개발 위키와 같은 골격이고,
 // 사이트는 저장소 루트가 아니라 site/에 있다(루트는 라이브러리 패키지).
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";

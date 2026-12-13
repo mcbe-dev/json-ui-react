@@ -13,8 +13,8 @@
    "author": "PresentKim"
   }
  },
- "bedrock-research": {
-  "title": "Bedrock 개발 위키 (mcbe-dev/wiki 저장소)",
+ "mcbe-dev-wiki": {
+  "title": "MCBE 개발 위키 (mcbe-dev/wiki 저장소)",
   "url": "https://github.com/mcbe-dev/wiki",
   "license": "MIT (위키 자체 글). 위키 안의 제3자 발췌 상자는 원 출처 라이선스를 따른다(위키의 NOTICE.md). 이 사이트는 규칙 ID와 실측 사실만 인용",
   "redistribute": true,
@@ -23,7 +23,7 @@
   "accessed": "2026-11-14",
   "public": true,
   "en": {
-   "title": "Bedrock development wiki (mcbe-dev/wiki repository)",
+   "title": "MCBE Dev Wiki (mcbe-dev/wiki repository)",
    "license": "MIT (the wiki's own text). Third-party excerpt boxes inside the wiki keep their original licenses (the wiki's NOTICE.md). This site cites only rule IDs and measured facts",
    "author": "PresentKim"
   }

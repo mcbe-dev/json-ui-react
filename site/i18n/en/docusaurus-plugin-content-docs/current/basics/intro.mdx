@@ -1,10 +1,10 @@
 ---
 title: "Introduction"
-description: "What json-ui-react is, why it compiles at build time, the pipeline stages, and the Bedrock development wiki rules and measurements it is built on."
+description: "What json-ui-react is, why it compiles at build time, the pipeline stages, and the MCBE Dev Wiki rules and measurements it is built on."
 sidebar_position: 1
 sources:
   - json-ui-react
-  - bedrock-research
+  - mcbe-dev-wiki
 ---
 
 # json-ui-react
@@ -48,9 +48,9 @@ Bedrock JSON UI has no JS runtime, so a screen's structure is baked statically i
 
 When a part you need is missing, you can build it directly with the low-level API. [Building your own component](../components/custom-component.mdx) shows how, and [part 3 of the API reference](../reference/low-level.mdx) covers the low-level API. The [research screen](../components/research.mdx) is a large example assembled only from high-level parts.
 
-## Built on the Bedrock development wiki
+## Built on the MCBE Dev Wiki
 
-json-ui-react is built on the JSON UI rules (rule IDs) and in-game measurements of the [mcbe-dev/wiki](https://github.com/mcbe-dev/wiki) repository (the Bedrock development wiki). The JSON UI techniques the components lower to (a single router, radio tabs, fixed `collection_index` cells, grid lists) and the rule IDs in these docs and in lint diagnostics (such as `COL-50`) use the same IDs as the JSON UI chapters of that wiki. The [research screen](../components/research.mdx) example reproduces the measured screen (FFR) described on the wiki's [server form research screen page](https://github.com/mcbe-dev/wiki/blob/main/docs/design/server-form-research-screen.mdx).
+json-ui-react is built on the JSON UI rules (rule IDs) and in-game measurements of the [mcbe-dev/wiki](https://github.com/mcbe-dev/wiki) repository (the MCBE Dev Wiki). The JSON UI techniques the components lower to (a single router, radio tabs, fixed `collection_index` cells, grid lists) and the rule IDs in these docs and in lint diagnostics (such as `COL-50`) use the same IDs as the JSON UI chapters of that wiki. The [research screen](../components/research.mdx) example reproduces the measured screen (FFR) described on the wiki's [server form research screen page](https://github.com/mcbe-dev/wiki/blob/main/docs/design/server-form-research-screen.mdx).
 
 The prefix of a rule ID tells you which wiki chapter to open: `COL-*` is collections and factories, `INP-*` is input, buttons and toggles, `BND-*` is bindings and `EXP-*` is expressions and operators. The full table is on the [start page](../index.mdx#rule-ids).
 
