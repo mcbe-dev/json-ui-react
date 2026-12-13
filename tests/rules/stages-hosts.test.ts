@@ -1,10 +1,10 @@
-// HOST_STAGES 완전성 검사: bedrock-research 문서에서 ID 집합을 다시 뽑아 표의 키와 비교한다.
+// HOST_STAGES 완전성 검사: mcbe-dev/wiki 문서에서 ID 집합을 다시 뽑아 표의 키와 비교한다.
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { HOST_STAGES } from "../../src/rules/stages/hosts.ts";
 
-const ROOT = "/home/user/bedrock-research";
+const ROOT = "/home/user/wiki";
 const RE = "(?:HOST|INP|MOD|DBG|ALT)-\\d+";
 
 function deriveIds(): string[] {

@@ -21,7 +21,7 @@ const GithubIcon = (): JSX.Element => (
 export function GithubLink({ mobile = false }: { mobile?: boolean }): JSX.Element {
   const label = translate({ id: "jur.navbar.github", message: "GitHub 저장소" });
   const props = {
-    href: "https://github.com/PresentKim/json-ui-react",
+    href: "https://github.com/mcbe-dev/json-ui-react",
     target: "_blank",
     rel: "noopener noreferrer",
     "aria-label": label,

@@ -1,6 +1,6 @@
 ---
 title: json-ui-react 문서
-description: TSX로 쓴 배드락 서버 폼 화면을 JSON UI와 행동팩 서버 모듈로 컴파일하는 json-ui-react 문서의 시작 페이지다. 독자별 읽는 순서, 섹션 지도, 규칙 ID로 bedrock-research 위키 찾기, 출처와 라이선스를 담는다.
+description: TSX로 쓴 배드락 서버 폼 화면을 JSON UI와 행동팩 서버 모듈로 컴파일하는 json-ui-react 문서의 시작 페이지다. 독자별 읽는 순서, 섹션 지도, 규칙 ID로 Bedrock 개발 위키 찾기, 출처와 라이선스를 담는다.
 sidebar_position: 0
 sources:
   - json-ui-react
@@ -11,7 +11,7 @@ sources:
 
 json-ui-react는 TSX로 쓴 마인크래프트 배드락 서버 폼 화면을 빌드 시점에 **정적 JSON UI**(리소스팩 `ui/*.json`)와 **행동팩 서버 모듈**(`scripts/generated/screens.js`)로 컴파일한다. 이 사이트는 그 사용법, 컴포넌트 8개의 예시, API를 정리한 위키다. 각 페이지 하단 표에 그 페이지가 기댄 출처와 라이선스를 적는다.
 
-이 도구는 [bedrock-research](https://github.com/PresentKim/bedrock-research) 저장소(Bedrock 개발 위키)의 JSON UI 규칙(규칙 ID)과 실측 결과를 기반으로 만들었다. 문서와 lint 진단에 나오는 규칙 ID(`COL-50`, `INP-35` 등)는 그 위키와 같은 값이다. 규칙 ID로 위키의 어느 페이지를 보면 되는지는 아래 [규칙 ID로 위키 찾기](#rule-ids)에 있다.
+이 도구는 [mcbe-dev/wiki](https://github.com/mcbe-dev/wiki) 저장소(Bedrock 개발 위키)의 JSON UI 규칙(규칙 ID)과 실측 결과를 기반으로 만들었다. 문서와 lint 진단에 나오는 규칙 ID(`COL-50`, `INP-35` 등)는 그 위키와 같은 값이다. 규칙 ID로 위키의 어느 페이지를 보면 되는지는 아래 [규칙 ID로 위키 찾기](#rule-ids)에 있다.
 
 ## 누가 어디서 시작하나
 
@@ -33,20 +33,20 @@ json-ui-react는 TSX로 쓴 마인크래프트 배드락 서버 폼 화면을 �
 
 ## 규칙 ID로 위키 찾기 {#rule-ids}
 
-규칙 ID의 앞부분이 bedrock-research 위키 JSON UI 장의 페이지를 가리킨다. 이 문서가 쓰는 앞부분은 다음과 같다.
+규칙 ID의 앞부분이 Bedrock 개발 위키 JSON UI 장의 페이지를 가리킨다. 이 문서가 쓰는 앞부분은 다음과 같다.
 
 | 앞부분 | 위키 페이지 | 이 문서에서 쓰는 곳 |
 | --- | --- | --- |
-| `COL-*` | [컬렉션과 팩토리](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/collections-and-factory.mdx) | 고정 `collection_index` 칸, 줄 스택, 라우터 팩토리, grid 한계 |
-| `INP-*` | [입력, 버튼, 토글](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/input-buttons-toggles.mdx) | 라디오 토글 탭, 칸 선택, 켠 얼굴 안의 상세 |
-| `BND-*` | [바인딩](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/bindings.mdx) | 바인딩을 가진 컨트롤, 다른 컨트롤의 속성 읽기, 보일 때 만드는 팩토리 |
-| `EXP-*` | [식과 연산자](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/expressions.mdx) | 식 토큰을 끊는 글자 검사 |
-| `LAY-*` | [컨트롤과 레이아웃](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/controls-and-layout.mdx) | 스크롤 판(`common.scrolling_panel`), 숨은 자식에게 공간을 주지 않는 스택 |
-| `HOST-*` | [화면 호스트와 데이터 채널](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/screen-hosts-and-data.mdx) | 고른 화면만 만드는 사전 조회 라우팅 |
-| `TXT-*` | [텍스트와 현지화](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/text-and-localization.mdx) | 바인딩된 글의 `§` 색 코드 |
-| `FILE-*` | [파일과 정의](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/files-and-definitions.mdx) | `$` 변수 조회 순서 |
+| `COL-*` | [컬렉션과 팩토리](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/collections-and-factory.mdx) | 고정 `collection_index` 칸, 줄 스택, 라우터 팩토리, grid 한계 |
+| `INP-*` | [입력, 버튼, 토글](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/input-buttons-toggles.mdx) | 라디오 토글 탭, 칸 선택, 켠 얼굴 안의 상세 |
+| `BND-*` | [바인딩](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/bindings.mdx) | 바인딩을 가진 컨트롤, 다른 컨트롤의 속성 읽기, 보일 때 만드는 팩토리 |
+| `EXP-*` | [식과 연산자](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/expressions.mdx) | 식 토큰을 끊는 글자 검사 |
+| `LAY-*` | [컨트롤과 레이아웃](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/controls-and-layout.mdx) | 스크롤 판(`common.scrolling_panel`), 숨은 자식에게 공간을 주지 않는 스택 |
+| `HOST-*` | [화면 호스트와 데이터 채널](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/screen-hosts-and-data.mdx) | 고른 화면만 만드는 사전 조회 라우팅 |
+| `TXT-*` | [텍스트와 현지화](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/text-and-localization.mdx) | 바인딩된 글의 `§` 색 코드 |
+| `FILE-*` | [파일과 정의](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/files-and-definitions.mdx) | `$` 변수 조회 순서 |
 
-[연구 화면](./components/research.mdx)이 쓰는 기법과 실측(FFR)은 위키의 [서버 폼 연구 화면 페이지](https://github.com/PresentKim/bedrock-research/blob/main/docs/design/server-form-research-screen.mdx)에 한곳에 모여 있다.
+[연구 화면](./components/research.mdx)이 쓰는 기법과 실측(FFR)은 위키의 [서버 폼 연구 화면 페이지](https://github.com/mcbe-dev/wiki/blob/main/docs/design/server-form-research-screen.mdx)에 한곳에 모여 있다.
 
 ## 출처와 라이선스
 

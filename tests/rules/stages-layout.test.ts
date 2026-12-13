@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { LAYOUT_STAGES } from "../../src/rules/stages/layout.ts";
 
-const ROOT = "/home/user/bedrock-research";
+const ROOT = "/home/user/wiki";
 
 // 문서에서 LAY/TXT ID 집합을 다시 뽑는다.
 function docIds(): string[] {

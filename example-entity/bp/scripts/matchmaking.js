@@ -1,4 +1,4 @@
-// 매치메이킹(모의) 화면 스크립트: 로비·모의 플레이어·준비 확인·액션바 로직은 원본(bedrock-research
+// 매치메이킹(모의) 화면 스크립트: 로비·모의 플레이어·준비 확인·액션바 로직은 원본(mcbe-dev/wiki
 // entity-matchmaking/bp/scripts/main.js) 그대로이고, 세션 루프·버튼 감지·차등 쓰기는 runtime.js가 맡는다.
 import { system, world } from "@minecraft/server";
 import { createEntityMenu, paper, text } from "./runtime.js";

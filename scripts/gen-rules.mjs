@@ -1,12 +1,12 @@
-// bedrock-research 문서에서 src/rules/catalog.generated.ts 를 만든다.
-// 실행: node scripts/gen-rules.mjs [bedrock-research 경로]  (기본 ../bedrock-research)
+// mcbe-dev/wiki 문서에서 src/rules/catalog.generated.ts 를 만든다.
+// 실행: node scripts/gen-rules.mjs [wiki 저장소 경로]  (기본 ../wiki)
 // 출력은 결정적이다(ID 정렬, JSON.stringify).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(process.argv[2] ?? path.join(here, "../../bedrock-research"));
+const ROOT = path.resolve(process.argv[2] ?? path.join(here, "../../wiki"));
 const OUT = path.join(here, "../src/rules/catalog.generated.ts");
 const CATS = ["FILE", "LAY", "COL", "BND", "EXP", "TXT", "ANI", "INP", "MOD", "HOST", "DBG", "ALT", "PAT"];
 const ID = /^([A-Z]{1,5})-(\d{2,3})$/;
@@ -105,8 +105,8 @@ for (const id of ids) {
 }
 
 const out = `// 자동 생성 파일 — 직접 고치지 않는다.
-// 재생성: node scripts/gen-rules.mjs [bedrock-research 경로]
-// 원본: bedrock-research docs/reference/rules.mdx, docs/json-ui/*.mdx (+ en 미러)
+// 재생성: node scripts/gen-rules.mjs [wiki 저장소 경로]
+// 원본: mcbe-dev/wiki docs/reference/rules.mdx, docs/json-ui/*.mdx (+ en 미러)
 import type { RuleInfo } from "./types.ts";
 
 export const RULE_IDS = ${JSON.stringify(ids, null, 2)} as const;

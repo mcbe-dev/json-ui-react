@@ -1,4 +1,4 @@
-// HOST/INP/MOD/DBG/ALT 규칙의 강제 단계 표. 근거: bedrock-research 문서(rules.mdx, json-ui/*.mdx).
+// HOST/INP/MOD/DBG/ALT 규칙의 강제 단계 표. 근거: mcbe-dev/wiki 문서(rules.mdx, json-ui/*.mdx).
 // status "enforced"는 이 저장소 코드가 실제로 검사하는 경우만(check에 위치 기재).
 import type { StageEntry } from "../types.ts";
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { COLLECTION_STAGES } from "../../src/rules/stages/collections.ts";
 
-const DOCS = "/home/user/bedrock-research/docs";
+const DOCS = "/home/user/wiki/docs";
 const CAT = /^(COL|FILE|PAT)-\d+$/;
 
 // 문서에서 기대 ID 집합을 다시 뽑는다

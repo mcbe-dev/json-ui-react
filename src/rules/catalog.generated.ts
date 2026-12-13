@@ -1,6 +1,6 @@
 // 자동 생성 파일 — 직접 고치지 않는다.
-// 재생성: node scripts/gen-rules.mjs [bedrock-research 경로]
-// 원본: bedrock-research docs/reference/rules.mdx, docs/json-ui/*.mdx (+ en 미러)
+// 재생성: node scripts/gen-rules.mjs [wiki 저장소 경로]
+// 원본: mcbe-dev/wiki docs/reference/rules.mdx, docs/json-ui/*.mdx (+ en 미러)
 import type { RuleInfo } from "./types.ts";
 
 export const RULE_IDS = [

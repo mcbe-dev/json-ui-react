@@ -7,7 +7,7 @@ import type { JsonObject } from "../../src/types.ts";
 describe("runChecks", () => {
   it("레거시 검사가 url 포함 진단을 낸다", () => {
     const r = runChecks({ "ui/a.json": { namespace: "a", t: { type: "toggle" } } }, LEGACY_CHECKS);
-    expect(r.diagnostics[0]).toMatchObject({ rule: "INP-10", level: "error", path: "a.t", url: "https://presentkim.github.io/bedrock-research/reference/rules#inp-10" });
+    expect(r.diagnostics[0]).toMatchObject({ rule: "INP-10", level: "error", path: "a.t", url: "https://wiki.mcbe.dev/reference/rules#inp-10" });
     expect(r.diagnostics[0]!.message).toContain("빠진 키: checked_control");
   });
 

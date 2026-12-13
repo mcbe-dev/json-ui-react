@@ -35,7 +35,7 @@ describe("site", () => {
     const html = readFileSync(join(BUILD, "index.html"), "utf8");
     const nav = /<nav[\s\S]*?<\/nav>/.exec(html)![0];
     expect(nav).toContain('aria-label="통합 테스트 애드온 다운로드"');
-    expect(nav).toContain('href="https://github.com/PresentKim/json-ui-react"');
+    expect(nav).toContain('href="https://github.com/mcbe-dev/json-ui-react"');
     expect(nav).toContain('aria-label="GitHub 저장소"');
     const m = HREF_RE.exec(html);
     expect(m).not.toBeNull();
@@ -245,7 +245,7 @@ describe("site", () => {
         const nav = /<nav[\s\S]*?<\/nav>/.exec(html)![0];
         expect(nav).toContain(`aria-label="${dl}"`);
         expect(nav).toContain(`aria-label="${gh}"`);
-        expect(nav).toContain('href="https://github.com/PresentKim/json-ui-react"');
+        expect(nav).toContain('href="https://github.com/mcbe-dev/json-ui-react"');
         // 언어 메뉴는 글자 없이 아이콘 버튼이다(다운로드·GitHub와 같은 jur-navbar-icon).
         expect(nav).toMatch(new RegExp(`<button[^>]*class="[^"]*jur-navbar-icon[^"]*"[^>]*aria-label="${loc}"|<button[^>]*aria-label="${loc}"[^>]*class="[^"]*jur-navbar-icon`));
         expect(nav).toContain(`title="${loc}"`);
@@ -295,10 +295,10 @@ describe("site", () => {
         expect(rows, `${loc}/${page}`).toEqual(ids);
       }
     }
-    // 컴포넌트 페이지는 이 저장소와 bedrock-research 위키를 출처로 둔다.
+    // 컴포넌트 페이지는 이 저장소와 Bedrock 개발 위키를 출처로 둔다.
     const router = readFileSync(join(BUILD, "components", "router", "index.html"), "utf8");
-    expect(router).toContain('<a href="https://github.com/PresentKim/bedrock-research">');
-    expect(router).toContain('<a href="https://github.com/PresentKim/json-ui-react">');
+    expect(router).toContain('<a href="https://github.com/mcbe-dev/wiki">');
+    expect(router).toContain('<a href="https://github.com/mcbe-dev/json-ui-react">');
   });
   it("test_sources_page_generated", () => {
     // 출처 목록은 레지스트리에서 빌드 전에 만들어지고, 레지스트리의 모든 id를 두 언어로 보인다.
@@ -346,16 +346,16 @@ describe("site", () => {
     }
   });
   it("test_intro_credits_bedrock_research", () => {
-    // 시작 페이지와 소개(ko, en)는 bedrock-research 위키를 기반으로 밝히고, 비공개 저장소 이름은 쓰지 않는다.
+    // 시작 페이지와 소개(ko, en)는 Bedrock 개발 위키를 기반으로 밝히고, 비공개 저장소 이름은 쓰지 않는다.
     for (const prefix of ["", "en"]) {
       for (const page of ["", "basics/intro"]) {
         const article = /<article[\s\S]*?<\/article>/.exec(readFileSync(join(BUILD, prefix, page, "index.html"), "utf8"))![0];
-        expect(article, `${prefix}/${page}`).toContain('href="https://github.com/PresentKim/bedrock-research"');
+        expect(article, `${prefix}/${page}`).toContain('href="https://github.com/mcbe-dev/wiki"');
         expect(article).toContain("COL-50");
         expect(article).toContain("server-form-research-screen.mdx");
-        // 공개 출처는 bedrock-research 하나: github.com/PresentKim/ 아래 다른 저장소 링크가 없어야 한다.
-        const repos = [...article.matchAll(/github\.com\/PresentKim\/([\w.-]+)/g)].map((m) => m[1]);
-        expect(repos.every((r) => r === "bedrock-research" || r === "json-ui-react"), repos.join(",")).toBe(true);
+        // 공개 출처는 mcbe-dev/wiki 하나: github.com/mcbe-dev/ 아래 다른 저장소 링크가 없어야 한다.
+        const repos = [...article.matchAll(/github\.com\/mcbe-dev\/([\w.-]+)/g)].map((m) => m[1]);
+        expect(repos.every((r) => r === "wiki" || r === "json-ui-react"), repos.join(",")).toBe(true);
         expect(article).not.toContain("rules.json");
       }
     }

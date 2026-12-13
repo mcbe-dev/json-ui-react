@@ -6,7 +6,7 @@ import type { ControlNode, JsonObject, JsonValue } from "../types.ts";
 
 const SLOT = "$$slot";
 // ENT-*는 레지스트리 id가 아니므로 diag 대신 엔티티 호스트 문서 주소를 직접 붙인다
-const ENTITY_URL = "https://presentkim.github.io/json-ui-react/components/entity-host";
+const ENTITY_URL = "https://mcbe-dev.github.io/json-ui-react/components/entity-host";
 const COLLECTION = "container_items";
 const SLOT_PROPS = ["#hover_text", "#item_durability_current_amount", "#item_durability_max_amount", "#inventory_stack_count"];
 

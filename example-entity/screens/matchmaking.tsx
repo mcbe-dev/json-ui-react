@@ -1,5 +1,5 @@
 // 매치메이킹(모의) 화면: 게임 4줄 + 오른쪽 상세 칸 + 준비 확인 막대 + 인원 점 + 주/보조 버튼.
-// 원본: bedrock-research entity-matchmaking(tools/gen-ui.mjs). 칸 지도는 원본과 같다.
+// 원본: mcbe-dev/wiki entity-matchmaking(tools/gen-ui.mjs). 칸 지도는 원본과 같다.
 //  1~20: 줄 g(0~3)마다 5칸 [버튼, 이름, 부제, 접속자, 상태키 S/Q]   21~28: 게임, 설명, 머리, 타이머, 예상, 인원, 소식, 아래글
 //  29/30: 주/보조 버튼   31: 준비 막대 키(Ta/Tb)   32~41: 점 10개(E/F/Y/A/X)   42/43: 버튼 글자
 import { At, EntityScreen, SlotText, useEntity, Panel, StackPanel, Image, KeyedCell, QuickButton, anim } from "json-ui-react";

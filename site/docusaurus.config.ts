@@ -1,4 +1,4 @@
-// json-ui-react 문서 사이트 설정 (Docusaurus 3, 한국어 기본 + 영어). bedrock-research 위키와 같은 골격이고,
+// json-ui-react 문서 사이트 설정 (Docusaurus 3, 한국어 기본 + 영어). Bedrock 개발 위키와 같은 골격이고,
 // 사이트는 저장소 루트가 아니라 site/에 있다(루트는 라이브러리 패키지).
 import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
@@ -9,7 +9,7 @@ import stripNulBytes from "./src/plugins/strip-nul-bytes.mjs";
 const config: Config = {
   title: "json-ui-react",
   tagline: "TSX로 쓴 배드락 서버 폼 화면을 빌드 시점에 JSON UI로 컴파일",
-  url: process.env.SITE_URL ?? "https://presentkim.github.io",
+  url: process.env.SITE_URL ?? "https://mcbe-dev.github.io",
   baseUrl: process.env.BASE_URL ?? "/json-ui-react/",
   onBrokenLinks: "throw",
   onBrokenAnchors: "warn",

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { EXPRESSION_STAGES } from "../../src/rules/stages/expressions.ts";
 
-const DOCS = "/home/user/bedrock-research/docs";
+const DOCS = "/home/user/wiki/docs";
 const RE = /\b((?:EXP|BND|ANI)-\d+)\b/;
 
 // 문서에서 ID 집합을 다시 뽑는다: rules.mdx 표 행과 json-ui 상세 불릿.

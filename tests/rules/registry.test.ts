@@ -5,7 +5,7 @@ import { RULE_IDS, RULE_INFO } from "../../src/rules/catalog.generated.ts";
 import { diag, getRule, listRules, ruleUrl } from "../../src/rules/registry.ts";
 import type { RuleId } from "../../src/rules/registry.ts";
 
-const BR = "/home/user/bedrock-research";
+const BR = "/home/user/wiki";
 const bad = (s: string) => s as RuleId;
 
 describe("registry", () => {
@@ -35,11 +35,11 @@ describe("registry", () => {
   it("getRule default stage", () => {
     const r = getRule("COL-01");
     expect(r.stage).toBeDefined();
-    expect(r.url).toBe("https://presentkim.github.io/bedrock-research/reference/rules#col-01");
+    expect(r.url).toBe("https://wiki.mcbe.dev/reference/rules#col-01");
   });
   it("ruleUrl", () => {
-    expect(ruleUrl("COL-02")).toBe("https://presentkim.github.io/bedrock-research/reference/rules#col-02");
-    expect(ruleUrl("DBG-30", "en")).toBe("https://presentkim.github.io/bedrock-research/en/json-ui/debugging-and-versions#dbg-30");
+    expect(ruleUrl("COL-02")).toBe("https://wiki.mcbe.dev/reference/rules#col-02");
+    expect(ruleUrl("DBG-30", "en")).toBe("https://wiki.mcbe.dev/en/json-ui/debugging-and-versions#dbg-30");
   });
   it("diag", () => {
     const d = diag("INP-10", "error", "ns.t");

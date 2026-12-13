@@ -46,9 +46,9 @@ const addon = buildAddon({
 | `bp.script` | `{ entry, uuid?, modules }`. script module을 더하고 `modules`(모듈 이름 -> 버전)를 의존에 넣는다 |
 
 - 매니페스트는 `format_version: 2`(배열 버전)로 쓴다. BP 모듈은 `data` 다음 `script`이고, 의존은 RP 헤더 UUID 다음 스크립트 모듈 순서다.
-- UUID를 주지 않으면 시드와 자리(`bp/header`, `bp/data`, `bp/script`, `rp/header`, `rp/resources`)를 sha256으로 섞어 v4 꼴 UUID를 만든다(`addonUuid(seed, key)`). 이미 배포한 팩은 원래 UUID를 그대로 넘긴다. 위키 [매니페스트](https://github.com/PresentKim/bedrock-research/blob/main/docs/basics/manifest.mdx)대로 업데이트할 때는 UUID를 지키고 버전만 올린다.
+- UUID를 주지 않으면 시드와 자리(`bp/header`, `bp/data`, `bp/script`, `rp/header`, `rp/resources`)를 sha256으로 섞어 v4 꼴 UUID를 만든다(`addonUuid(seed, key)`). 이미 배포한 팩은 원래 UUID를 그대로 넘긴다. 위키 [매니페스트](https://github.com/mcbe-dev/wiki/blob/main/docs/basics/manifest.mdx)대로 업데이트할 때는 UUID를 지키고 버전만 올린다.
 - 다음은 오류로 던진다: BP와 RP가 모두 없음, `files`에 `manifest.json`이 있음, 절대 경로나 `..`, 백슬래시가 든 경로, `files`에 없는 `script.entry`, 소문자 v4 꼴이 아닌 UUID, BP와 RP를 통틀어 겹치는 헤더와 모듈 UUID.
-- mcpack은 zip 맨 위에 `manifest.json`이 있고, mcaddon은 mcpack 두 개를 담는다([팩 구조](https://github.com/PresentKim/bedrock-research/blob/main/docs/basics/pack-structure.mdx)). zip 항목은 이름순이고 시각은 1980-01-01로 고정이다.
+- mcpack은 zip 맨 위에 `manifest.json`이 있고, mcaddon은 mcpack 두 개를 담는다([팩 구조](https://github.com/mcbe-dev/wiki/blob/main/docs/basics/pack-structure.mdx)). zip 항목은 이름순이고 시각은 1980-01-01로 고정이다.
 - `readPackDir(dir)`는 폴더를 이름순으로 읽어 `Map<경로, 바이트>`를 돌려준다. `zipFiles(map)`는 같은 zip 작성기를 따로 쓸 때 부른다.
 
 예제 두 벌(`example/pack-addon.ts`, `example-entity/pack.ts`)이 이 API로 묶는다. 이전 손 묶기와 팩 안 파일 내용이 같다.
@@ -85,7 +85,7 @@ n.define("demo", {
 | `addDir(root)` | 폴더 아래 PNG를 하위 경로를 지켜 모은다. 옆에 같은 이름 `.json`이 있으면 함께 넣고, nineslice 사이드카면 검사한다 | ANI-04 |
 | `files()` | RP 상대 경로 -> 바이트(이름순) | - |
 
-처리 규칙(위키 [이미지와 애니메이션](https://github.com/PresentKim/bedrock-research/blob/main/docs/json-ui/images-and-animation.mdx)):
+처리 규칙(위키 [이미지와 애니메이션](https://github.com/mcbe-dev/wiki/blob/main/docs/json-ui/images-and-animation.mdx)):
 
 - 텍스처 참조에는 확장자를 쓰지 않는다. 이름에 `.png`가 있으면 던진다.
 - 엔진은 텍스처의 원래 크기를 읽지 못하므로 `base_size`는 늘 그림의 실제 크기로 쓴다. `addDir`은 기존 사이드카의 `base_size`가 두 값이 아니면 던지고, 그림 크기와 다르면 ANI-04 경고를 남긴 뒤 조각 크기를 `base_size`에 대어 검사한다. 고해상도 그림에서 `base_size`가 어떻게 쓰이는지는 위키에 실측이 없다.

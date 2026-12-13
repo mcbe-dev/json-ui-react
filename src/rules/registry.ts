@@ -7,7 +7,7 @@ import type { Diagnostic } from "../lint.ts";
 export { RULE_IDS, RULE_INFO };
 export type { RuleId };
 
-const BASE = "https://presentkim.github.io/bedrock-research";
+const BASE = "https://wiki.mcbe.dev";
 const DEFAULT_STAGE: StageEntry = { stage: "doc", status: "planned" };
 
 export function ruleUrl(id: RuleId, lang: "ko" | "en" = "ko"): string {

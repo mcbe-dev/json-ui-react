@@ -1,5 +1,5 @@
 // entity-menu-lab 재구성: 엔티티 상자 화면(27칸)에 이름·로어 검사용 메뉴를 그린다.
-// 원본: bedrock-research/addons/entity-menu-lab (rp/ui/eml_box.json 손으로 쓴 JSON).
+// 원본: mcbe-dev/wiki addons//entity-menu-lab (rp/ui/eml_box.json 손으로 쓴 JSON).
 // 칸 역할: 1~8 아이콘 칸, 12 눌림 횟수, 13 틱 글자(화면에 안 그림), 14 STATE_ON/OFF, 15 색 이름,
 // 16 "0".."10"(막대), 17 철 검 내구도, 26 버튼 표식(빠른 이동으로 빠져나가면 눌림).
 import { EntityScreen, At, Label, SlotText, SlotIcon, SlotTexture, SlotBar, ShowWhen, useEntity } from "json-ui-react";
